@@ -171,6 +171,14 @@ section.block{padding:34px 0 6px}
 .hint{font-size:11px;color:#8d817a;margin-top:10px;line-height:1.5;padding:0 4px}
 .hint b{color:#c9bcb2}
 
+.vpick{display:flex;align-items:center;gap:8px;margin-top:9px;padding:8px 10px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:13px;flex-wrap:wrap}
+.vpick label{font-size:11.5px;color:#c9bcb2;font-weight:700;flex:0 0 auto}
+.vpick select{flex:1;min-width:130px;background:#241e1b;color:#f4ece5;border:1px solid var(--line);
+  border-radius:9px;padding:6px 8px;font:inherit;font-size:12px;outline:none}
+.vpick select:disabled{opacity:.6}
+.vnote{flex:1 0 100%;font-size:11px;color:#8d817a;line-height:1.5}
+
 /* ---------- info cards ---------- */
 .info{display:grid;gap:10px;margin-top:6px}
 .icard{background:#fff;border-radius:16px;padding:13px 15px;display:flex;gap:12px;align-items:flex-start;
@@ -335,8 +343,8 @@ footer .credits a{color:#8d817a;text-decoration:underline}
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
         </span>
         <div class="who">
-          <b>مساعد الشرقاوي</b>
-          <span id="vaStatus"><span class="dot"></span>جاهز يسمعك</span>
+          <b>هدى — مساعدة الشرقاوي</b>
+          <span id="vaStatus"><span class="dot"></span>جاهزة أسمعك</span>
         </div>
         <button class="sound" id="soundBtn" type="button" title="تشغيل/إطفاء صوت المساعد" aria-label="صوت المساعد">
           <svg id="soundOn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>
@@ -364,7 +372,12 @@ footer .credits a{color:#8d817a;text-decoration:underline}
           </button>
         </div>
       </div>
-      <div class="hint">دوس على المايك واتكلم عادي بالمصري: «عايز سيخ كفتة وساندوتش شاورما». لو المايك مش متاح في متصفحك، اكتب في الخانة وهيرد عليك زي ما هو. <b>ملحوظة:</b> الصوت محتاج إنترنت وميكروفون مسموح بيه.</div>
+      <div class="vpick">
+        <label for="vSel">صوت المساعد</label>
+        <select id="vSel" aria-label="صوت المساعد"></select>
+        <span class="vnote" id="vNote"></span>
+      </div>
+      <div class="hint">دوس على المايك واتكلم عادي بالمصري: «عايز سيخ كفتة وساندوتش شاورما». لو المايك مش متاح في متصفحك، اكتب في الخانة وهترد عليك زي ما هو. <b>ملحوظة:</b> الصوت محتاج إنترنت وميكروفون مسموح بيه، والأرقام بتتقال بالمصري (مية وعشرين جنيه) مش أرقام.</div>
     </div>
   </div>
 </section>
@@ -663,12 +676,12 @@ MT.answer = function(raw, order){
   }
   /* menu */
   if(has(/(منيو|عندكم ايه|عندكو ايه|فيه ايه|في ايه|الاكل|قايمه|قائمة|بتعملوا ايه|بتعملو ايه)/)){
-    out.reply = "عندنا ٤ حاجات: مشويات (شيش طاووق 75، كفتة 80، كباب 95، مشكل لشخصين 320)، ساندوتشات (شاورما 55، برجر 65، فلافل 25)، مقبلات (بطاطس 35، سلطة 25)، ومشروبات (مانجو 40، ليمون 30).\nتحب أبدأ بطلب؟";
+    out.reply = "عندنا ٤ حاجات بالمصري: مشويات (شيش طاووق 75، كفتة 80، كباب 95، مشكل لشخصين 320)، ساندوتشات (شاورما 55، برجر 65، فلافل 25)، مقبلات (بطاطس 35، سلطة 25)، ومشروبات (مانجو 40، ليمون 30).\nتحب أبدأ بطلب؟";
     return out;
   }
   /* delivery / place */
   if(has(/(توصيل|بتوصلوا|بتوصلو|دليفري|دليفرى|بتوصلو فين|العنوان|المطعم فين|فين المطعم|مكان|اجي|اقعد)/)){
-    out.reply = "بنوصل في العريش كلها في 30 لـ45 دقيقة، التوصيل 15 جنيه وأقل أوردر 50 جنيه. المطعم في شارع 23 يوليو قدام ميدان العريش.";
+    out.reply = "بنوصل في العريش كلها في 30 لـ45 دقيقة، التوصيل 15 جنيه وأقل أوردر 50 جنيه. المطعم في شارع 23 يوليو قدام ميدان العريش. تحت أمرك في أي وقت.";
     return out;
   }
   /* hours */
@@ -720,10 +733,10 @@ MT.whatsappText = function(order, f){
 "use strict";
 var MT = window.MT;
 var $ = function(id){ return document.getElementById(id); };
-var K_ORDER="mt_order", K_KEY="mt_key", K_NUM="mt_num", K_F="mt_fields", K_SND="mt_snd";
+var K_ORDER="mt_order", K_KEY="mt_key", K_NUM="mt_num", K_F="mt_fields", K_SND="mt_snd", K_V="mt_voice";
 
 var state = { order: load(K_ORDER, []), key: load(K_KEY,""), num: load(K_NUM,""),
-  snd: load(K_SND, true), listening:false, busy:false };
+  snd: load(K_SND, true), voice: load(K_V,""), listening:false, busy:false };
 
 function load(k, d){ try{ var v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } }
 function save(){ try{
@@ -731,6 +744,7 @@ function save(){ try{
   localStorage.setItem(K_KEY, JSON.stringify(state.key));
   localStorage.setItem(K_NUM, JSON.stringify(state.num));
   localStorage.setItem(K_SND, JSON.stringify(state.snd));
+  localStorage.setItem(K_V, JSON.stringify(state.voice || ""));
 }catch(e){} }
 
 /* ---------------- menu rendering ---------------- */
@@ -815,24 +829,180 @@ function addMsg(who, text){
 }
 function setStatus(t){ $("vaStatus").innerHTML = '<span class="dot"></span>' + esc(t); }
 
-function speak(text){
-  if(!state.snd || !window.speechSynthesis) return;
-  var clean = String(text).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,"").replace(/\n+/g,". ");
-  try{
-    window.speechSynthesis.cancel();
-    var u = new SpeechSynthesisUtterance(clean);
-    u.lang = "ar-EG"; u.rate = 1; u.pitch = 1;
-    var v = pickVoice(); if(v) u.voice = v;
-    window.speechSynthesis.speak(u);
-  }catch(e){}
+/* =========================================================
+   الكلام: أرقام بالمصري + اختيار صوت ست عربي
+   ========================================================= */
+var ONES = ["صفر","واحد","اتنين","تلاتة","أربعة","خمسة","ستة","سبعة","تمانية","تسعة"];
+var TEEN = {10:"عشرة",11:"حداشر",12:"اتناشر",13:"تلتاشر",14:"أربعتاشر",15:"خمستاشر",16:"ستاشر",17:"سبعتاشر",18:"تمنتاشر",19:"تسعتاشر"};
+var TENS = {2:"عشرين",3:"تلاتين",4:"أربعين",5:"خمسين",6:"ستين",7:"سبعين",8:"تمانين",9:"تسعين"};
+var HUND = {1:"مية",2:"ميتين",3:"تلتمية",4:"أربعمية",5:"خمسمية",6:"ستمية",7:"سبعمية",8:"تمنميه",9:"تسعمية"};
+
+function under1000(n){
+  var out = [], h = Math.floor(n/100), r = n%100;
+  if(h) out.push(HUND[h]);
+  if(r){
+    if(r < 10) out.push(ONES[r]);
+    else if(r < 20) out.push(TEEN[r]);
+    else {
+      var t = Math.floor(r/10), o = r%10;
+      out.push(o ? ONES[o] + " و" + TENS[t] : TENS[t]);
+    }
+  }
+  return out.join(" و");
+}
+function numWords(n){
+  n = Math.round(Math.abs(Number(n)||0));
+  if(!n) return "صفر";
+  var parts = [], th = Math.floor(n/1000), rest = n%1000;
+  if(th){
+    if(th === 1) parts.push("ألف");
+    else if(th === 2) parts.push("ألفين");
+    else if(th <= 10) parts.push(under1000(th) + " آلاف");
+    else parts.push(under1000(th) + " ألف");
+  }
+  if(rest) parts.push(under1000(rest));
+  return parts.join(" و");
+}
+function spokenNumber(raw){
+  var d = String(raw).replace(",", ".");
+  if(d.indexOf(".") > -1){
+    var pr = d.split("."), i = pr[0] || "0";
+    var frac = (pr[1]||"").replace(/0+$/,"");
+    return numWords(i) + (frac ? " فاصلة " + frac.split("").map(function(c){ return ONES[+c] || "صفر"; }).join(" ") : "");
+  }
+  return numWords(parseInt(d, 10));
+}
+/* النص اللي بيتقال: أرقام لكلام + رموز لكلام */
+function speechize(text){
+  var s = String(text == null ? "" : text);
+  s = s.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{2B00}-\u{2BFF}\u{2190}-\u{21FF}]/gu, " ");
+  s = s.replace(/[\u0660-\u0669]/g, function(c){ return String(c.charCodeAt(0) - 0x0660); });
+  s = s.replace(/[\u06F0-\u06F9]/g, function(c){ return String(c.charCodeAt(0) - 0x06F0); });
+  s = s.replace(/\u0640/g, "").replace(/ل\s*ـ/g, "ل");
+  s = s.replace(/(^|[\s(])ج\.\s*م\.?(?=[\s).،]|$)/g, "$1جنيه");
+  s = s.replace(/(\d)\s*ج(?![\u0621-\u064A])/g, "$1 جنيه");
+  s = s.replace(/(^|[\s(])ج(?=[\s.،)]|$)/g, "$1جنيه");
+  s = s.replace(/\d+(?:[.,]\d+)?/g, function(m){ return " " + spokenNumber(m) + " "; });
+  s = s.replace(/(^|\s)ل\s+([\u0621-\u064A])/g, "$1ل$2");
+  s = s.replace(/[×*•·]/g, " ").replace(/[()\[\]{}«»"“”]/g, " ")
+       .replace(/—|–/g, "،").replace(/\+/g, " و ").replace(/=/g, " يساوي ")
+       .replace(/%/g, " في المية ").replace(/:/g, "،").replace(/…/g, ".").replace(/[/\\]/g, " ");
+  s = s.replace(/\s*،\s*/g, "، ").replace(/[ \t]+/g, " ")
+       .replace(/\s+([.،!؟])/g, "$1").replace(/([.،!؟])\1+/g, "$1").replace(/\s+/g, " ").trim();
+  return s;
+}
+
+/* ---------- اختيار الصوت ---------- */
+var F_VOICE = /\b(hoda|salma|laila|layla|amany|amani|aisha|zariyah|sana|nada|mariam|maryam|fatima|female|woman)\b/i;
+var M_VOICE = /\b(maged|naayf|shakir|tarik|tariq|ahmed|ali|hamza|mohamed|muhammad|mahmoud|hazem|male|man)\b/i;
+var F_AR = /أنثى|ست|هدى|سلمى|ليلى|أماني|اماني|عائشة|مريم|فاطمة|زينب|نور/;
+var M_AR = /ذكر|راجل|ماجد|شاكر|طارق|أحمد|احمد|محمد|حمزة|محمود/;
+
+function allVoices(){ return (window.speechSynthesis && window.speechSynthesis.getVoices()) || []; }
+function arVoices(){ return allVoices().filter(function(v){ return /^ar([-_]|$)/i.test(v.lang||""); }); }
+function vName(v){ return ((v && v.name) || "") + " " + ((v && v.voiceURI) || ""); }
+function voiceGender(v){
+  var n = vName(v);
+  if(F_VOICE.test(n) || F_AR.test(n)) return "f";
+  if(M_VOICE.test(n) || M_AR.test(n)) return "m";
+  return "?";
+}
+function scoreVoice(v){
+  var lang = (v.lang||""), sc = 0;
+  if(/^ar[-_]EG/i.test(lang)) sc += 40;
+  else if(/^ar[-_](SA|AE|KW|QA|BH|OM|JO|LB|SY|PS|IQ|YE|SD|LY|TN|DZ|MA|MR)/i.test(lang)) sc += 18;
+  else sc += 8;                                   /* ar-XA وغيره: عربي عام */
+  var g = voiceGender(v);
+  if(g === "f") sc += 30;
+  if(g === "m") sc -= 30;
+  if(/^Google/i.test(v.name||"")) sc += 4;
+  if(v.localService) sc += 2;
+  return sc;
 }
 function pickVoice(){
-  var vs = window.speechSynthesis.getVoices() || [];
-  var ar = vs.filter(function(v){ return /^ar/i.test(v.lang); });
-  var eg = ar.filter(function(v){ return /ar[-_]EG/i.test(v.lang); });
-  return eg[0] || ar[0] || null;
+  var ar = arVoices();
+  if(!ar.length) return null;
+  if(state.voice){
+    var saved = ar.filter(function(v){ return (v.voiceURI||v.name) === state.voice; })[0];
+    if(saved) return saved;
+  }
+  return ar.slice().sort(function(a,b){ return scoreVoice(b) - scoreVoice(a); })[0];
 }
-if(window.speechSynthesis) window.speechSynthesis.onvoiceschanged = function(){ pickVoice(); };
+function noteFor(v, list){
+  var note = $("vNote"); if(!note) return;
+  if(!v){ note.textContent = ""; return; }
+  var g = voiceGender(v), eg = /^ar[-_]EG/i.test(v.lang||"");
+  var anyF = list.some(function(x){ return voiceGender(x) === "f"; });
+  if(g === "f" && eg) note.textContent = "صوت ست مصري — أحسن اختيار للراحة.";
+  else if(g === "f") note.textContent = "صوت ست عربي (مش مصري بالظبط).";
+  else if(g === "m") note.textContent = anyF
+    ? "الصوت ده راجل — وفيه أصوات ست على جهازك، اختارها من اللستة."
+    : "جهازك فيه صوت عربي راجل بس، مفيش صوت ست عربي. مش بزوّد النغمة عشان أزوّغها — ده اللي متاح.";
+  else note.textContent = eg ? "صوت مصري." : "صوت عربي.";
+}
+function fillVoices(){
+  var sel = $("vSel"); if(!sel) return;
+  var list = arVoices();
+  var best = pickVoice();
+  sel.innerHTML = "";
+  if(!list.length){
+    var o0 = document.createElement("option");
+    o0.value = ""; o0.textContent = "مفيش صوت عربي على الجهاز";
+    sel.appendChild(o0); sel.disabled = true;
+    if($("vNote")) $("vNote").textContent = "جهازك مش لاقي صوت عربي. المساعد هيقرا العربي بصوت الجهاز الافتراضي — جرّب كروم أو نزّل صوت عربي من إعدادات الجهاز.";
+    return;
+  }
+  sel.disabled = false;
+  list.forEach(function(v){
+    var o = document.createElement("option");
+    o.value = v.voiceURI || v.name;
+    var g = voiceGender(v);
+    o.textContent = v.name + " · " + v.lang + (g === "f" ? " · ست" : g === "m" ? " · راجل" : "");
+    sel.appendChild(o);
+  });
+  sel.value = best ? (best.voiceURI || best.name) : "";
+  noteFor(best, list);
+}
+
+/* ---------- النطق: جمل ورا بعض عشان الكلام الطويل ميتقطعش ---------- */
+var speakQueue = [], speakTimer = null;
+function chunks(s){
+  var raw = s.split(/[.،!؟]+/), out = [], cur = "";
+  raw.forEach(function(p){
+    p = p.trim(); if(!p) return;
+    if(cur && (cur.length + p.length) > 110){ out.push(cur); cur = p; }
+    else cur = cur ? cur + "، " + p : p;
+  });
+  if(cur) out.push(cur);
+  return out;
+}
+function speak(text){
+  if(!state.snd || !window.speechSynthesis) return;
+  var clean = speechize(text);
+  if(!clean) return;
+  try{ window.speechSynthesis.cancel(); }catch(e){}
+  speakQueue = chunks(clean);
+  speakTimer = null;
+  speakNext();
+}
+function speakNext(){
+  if(!state.snd || !window.speechSynthesis){ speakQueue = []; return; }
+  if(!speakQueue.length){ speakTimer = null; return; }
+  var piece = speakQueue.shift();
+  try{
+    var u = new SpeechSynthesisUtterance(piece);
+    var v = pickVoice();
+    u.lang = (v && v.lang) || "ar-EG";
+    u.voice = v || null;
+    u.rate = 0.95;      /* أهدى شوية من الطبيعي — أوضح للناس */
+    u.pitch = 1.03;     /* نغمة طبيعية، مش مرفوعة صناعي */
+    u.volume = 1;
+    u.onend = function(){ speakTimer = setTimeout(speakNext, 90); };
+    u.onerror = function(){ speakTimer = setTimeout(speakNext, 90); };
+    window.speechSynthesis.speak(u);
+  }catch(e){ speakQueue = []; }
+}
+if(window.speechSynthesis) window.speechSynthesis.onvoiceschanged = function(){ fillVoices(); };
 
 function say(text){ addMsg("bot", text); speak(text); }
 
@@ -891,12 +1061,12 @@ function aiCall(key, text){
 function aiFallback(text){
   if(state.busy) return;
   state.busy = true;
-  setStatus("بيفكر…");
+  setStatus("بتفكر…");
   aiCall(state.key, text).then(function(txt){
     if(txt) say(txt);
   }).catch(function(e){
     addMsg("sys","جوجل مردّتش: " + (e.status||"") + " — " + (e.msg||"خطأ غير معروف"));
-  }).then(function(){ state.busy=false; setStatus("جاهز يسمعك"); });
+  }).then(function(){ state.busy=false; setStatus("جاهزة أسمعك"); });
 }
 
 /* ---------------- speech recognition ---------------- */
@@ -919,7 +1089,7 @@ function startListen(){
   if(window.speechSynthesis) window.speechSynthesis.cancel();
   rec = new SR();
   rec.lang = "ar-EG"; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
-  rec.onstart = function(){ state.listening = true; $("micBtn").classList.add("listening"); setStatus("سامعك… اتكلم"); };
+  rec.onstart = function(){ state.listening = true; $("micBtn").classList.add("listening"); setStatus("سامعاك… اتكلم"); };
   rec.onresult = function(e){
     var interim = "", fin = "";
     for(var i=e.resultIndex;i<e.results.length;i++){
@@ -935,7 +1105,7 @@ function startListen(){
     else if(e.error) addMsg("sys","مشكلة في الصوت: " + e.error);
   };
   rec.onend = function(){
-    state.listening = false; $("micBtn").classList.remove("listening"); setStatus("جاهز يسمعك");
+    state.listening = false; $("micBtn").classList.remove("listening"); setStatus("جاهزة أسمعك");
   };
   try{ rec.start(); }catch(e){ state.listening=false; $("micBtn").classList.remove("listening"); }
 }
@@ -969,6 +1139,13 @@ document.addEventListener("click", function(e){
 });
 
 $("micBtn").addEventListener("click", startListen);
+fillVoices();
+$("vSel").addEventListener("change", function(){
+  state.voice = this.value || "";
+  save();
+  noteFor(pickVoice(), arVoices());
+  say("تمام، هتكلم بالصوت ده. تحب تطلب إيه؟");
+});
 $("sendBtn").addEventListener("click", function(){
   var v = $("txt").value.trim(); if(!v) return; $("txt").value=""; handleUser(v);
 });
@@ -1031,7 +1208,7 @@ renderMenu();
 renderOrder();
 if(!state.snd){ $("soundOn").style.display="none"; $("soundOff").style.display=""; $("soundBtn").classList.add("off"); }
 if(!SR){ $("micBtn").disabled = true; setStatus("المتصفح مش بيدعم المايك — اكتب طلبك"); }
-addMsg("bot","أهلاً بيك في الشرقاوي 👋 أنا مساعد المطعم.\nقولي عايز إيه وأنا أطلبه لك — مثلاً «عايز اتنين شيش طاووق وكفتة» أو «بكام المشكل؟». دوس على المايك واتكلم، أو اكتب في الخانة.");
+addMsg("bot","أهلاً بيك في الشرقاوي 👋 أنا هدى، مساعدة المطعم.\nقولي عايز إيه وأنا أطلبه لك — مثلاً «عايز اتنين شيش طاووق وكفتة» أو «بكام المشكل؟». دوس على المايك واتكلم، أو اكتب في الخانة.");
 })();
 </script>
 </body>
