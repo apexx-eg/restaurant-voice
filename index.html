@@ -965,7 +965,7 @@ function fillVoices(){
 }
 
 /* ---------- النطق: جمل ورا بعض عشان الكلام الطويل ميتقطعش ---------- */
-var speakQueue = [], speakTimer = null;
+var speakQueue = [], speakTimer = null, speakGen = 0;
 function chunks(s){
   var raw = s.split(/[.،!؟]+/), out = [], cur = "";
   raw.forEach(function(p){
@@ -982,13 +982,24 @@ function speak(text){
   if(!clean) return;
   try{ window.speechSynthesis.cancel(); }catch(e){}
   speakQueue = chunks(clean);
+  if(speakTimer) clearTimeout(speakTimer);
+  speakGen++;
+  var gen = speakGen;
   speakTimer = null;
-  speakNext();
+  speakNext(gen);
 }
-function speakNext(){
+function speakNext(gen){
+  if(gen !== speakGen) return;
   if(!state.snd || !window.speechSynthesis){ speakQueue = []; return; }
   if(!speakQueue.length){ speakTimer = null; return; }
   var piece = speakQueue.shift();
+  var done = false;
+  function step(){
+    if(done) return; done = true;
+    if(gen !== speakGen) return;
+    if(speakTimer) clearTimeout(speakTimer);
+    speakTimer = setTimeout(function(){ speakNext(gen); }, 90);
+  }
   try{
     var u = new SpeechSynthesisUtterance(piece);
     var v = pickVoice();
@@ -997,8 +1008,11 @@ function speakNext(){
     u.rate = 0.95;      /* أهدى شوية من الطبيعي — أوضح للناس */
     u.pitch = 1.03;     /* نغمة طبيعية، مش مرفوعة صناعي */
     u.volume = 1;
-    u.onend = function(){ speakTimer = setTimeout(speakNext, 90); };
-    u.onerror = function(){ speakTimer = setTimeout(speakNext, 90); };
+    u.onend = step;
+    u.onerror = step;
+    /* شبكة أمان: لو المتصفح ما بعتش onend (بيحصل على أندرويد)، كمّل بعد تقدير مدة الجملة */
+    if(speakTimer) clearTimeout(speakTimer);
+    speakTimer = setTimeout(step, Math.max(2500, piece.length * 130));
     window.speechSynthesis.speak(u);
   }catch(e){ speakQueue = []; }
 }
