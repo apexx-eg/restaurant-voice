@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141110">
+<title>مطعم الشرقاوي — مشويات على الفحم | العريش</title>
+<meta name="description" content="مطعم الشرقاوي للمشويات والساندوتشات في العريش. اطلب بصوتك من الموقع، والمساعد الصوتي ياخد طلبك ويبعته للمطعم على واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#141110; --bg2:#1d1917; --card:#221d1a; --cream:#fbf7f1; --white:#fff;
+  --ink:#1b1613; --muted:#7d736c; --ember:#e0512a; --ember2:#f3a03d;
+  --wa:#25d366; --wa-dark:#128c4a; --line:rgba(255,255,255,.10);
+  --r:18px; --shadow:0 10px 30px rgba(28,20,14,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:Cairo,system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  line-height:1.65;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.25;font-weight:800;letter-spacing:-.2px}
+p{margin:0}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 16px}
+.muted{color:var(--muted)}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:40;background:rgba(20,17,16,.92);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;flex:1;min-width:0}
+.mark{width:36px;height:36px;border-radius:11px;flex:0 0 auto;
+  background:linear-gradient(145deg,var(--ember),var(--ember2));
+  display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;
+  box-shadow:0 4px 14px rgba(224,81,42,.35)}
+.brand b{font-size:16px;font-weight:800;display:block;line-height:1.1}
+.brand span{font-size:10.5px;color:#b9aca2;letter-spacing:.4px}
+.top .cta{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 13px;
+  border-radius:12px;background:rgba(255,255,255,.08);border:1px solid var(--line);
+  color:#fff;font-size:13px;font-weight:700;text-decoration:none}
+.top .cta.on{background:var(--wa);border-color:transparent;color:#08240f}
+
+/* ---------- hero ---------- */
+.hero{position:relative;color:#fff;background:#1a1512;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:.62;transform:scale(1.03)}
+.hero .veil{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(20,17,16,.72) 0%,rgba(20,17,16,.45) 35%,rgba(20,17,16,.94) 100%)}
+.hero .wrap{position:relative;padding-top:46px;padding-bottom:30px}
+.kicker{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;
+  letter-spacing:.6px;color:#ffd9c2;background:rgba(224,81,42,.18);
+  border:1px solid rgba(243,160,61,.35);padding:5px 11px;border-radius:999px}
+.hero h1{font-size:31px;margin:14px 0 8px;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--ember2)}
+.hero p.lead{font-size:14.5px;color:#e8ddd4;max-width:34ch}
+.hero .row{display:flex;gap:9px;margin-top:20px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:50px;padding:0 20px;border-radius:15px;font-weight:800;font-size:15px;
+  text-decoration:none;transition:transform .15s ease,filter .15s ease}
+.btn:active{transform:scale(.97)}
+.btn-p{background:linear-gradient(145deg,var(--ember),#c33f1d);color:#fff;
+  box-shadow:0 8px 22px rgba(224,81,42,.35)}
+.btn-g{background:rgba(255,255,255,.10);color:#fff;border:1px solid rgba(255,255,255,.20)}
+.hero .facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.fact{font-size:11.5px;font-weight:700;color:#efe4da;background:rgba(255,255,255,.07);
+  border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+
+/* ---------- sections ---------- */
+section.block{padding:34px 0 6px}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:16px}
+.shead h2{font-size:22px}
+.shead .sub{font-size:12.5px;color:var(--muted);margin-top:3px;font-weight:600}
+.rule{height:3px;width:44px;border-radius:2px;margin-top:9px;
+  background:linear-gradient(90deg,var(--ember),var(--ember2))}
+
+/* featured cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dish{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid rgba(28,20,14,.06);display:flex;flex-direction:column}
+.dish.wide{grid-column:1/-1;flex-direction:row}
+.dish .ph{position:relative;aspect-ratio:4/3;background:#e8dfd5;overflow:hidden}
+.dish.wide .ph{aspect-ratio:auto;width:44%;flex:0 0 44%}
+.dish .ph img{width:100%;height:100%;object-fit:cover}
+.dish .ph .tag{position:absolute;top:8px;inset-inline-start:8px;background:rgba(20,17,16,.78);
+  color:#ffd9c2;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px}
+.dish .body{padding:10px 11px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.dish h3{font-size:14px;font-weight:800}
+.dish .d{font-size:11.5px;color:var(--muted);line-height:1.45;flex:1}
+.dish .foot{display:flex;align-items:center;justify-content:space-between;margin-top:6px;gap:6px}
+.price{font-weight:800;font-size:14px;color:var(--ink);white-space:nowrap}
+.price small{font-weight:700;font-size:10.5px;color:var(--muted);margin-inline-start:2px}
+.add{width:32px;height:32px;border-radius:10px;background:#f6efe7;color:var(--ember);
+  font-size:19px;font-weight:800;display:grid;place-items:center;flex:0 0 auto;
+  border:1px solid rgba(224,81,42,.18)}
+.add:active{background:var(--ember);color:#fff}
+
+/* menu list */
+.cat{margin-top:22px}
+.cat h3{font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:8px;color:#3a302a}
+.cat h3 .n{font-size:11px;font-weight:700;color:var(--muted);background:#f0e8df;
+  padding:2px 8px;border-radius:999px}
+.items{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);
+  border:1px solid rgba(28,20,14,.06);overflow:hidden}
+.item{display:flex;align-items:center;gap:10px;padding:11px 13px;border-bottom:1px solid #f2eae1}
+.item:last-child{border-bottom:0}
+.item .txt{flex:1;min-width:0}
+.item .nm{font-size:13.5px;font-weight:700}
+.item .ds{font-size:11px;color:var(--muted);line-height:1.4}
+.item .pr{font-weight:800;font-size:13.5px;white-space:nowrap}
+.item .pr small{font-size:10px;font-weight:700;color:var(--muted)}
+.item .add{width:28px;height:28px;font-size:17px;border-radius:9px}
+</style>
+<style>
+/* ---------- voice assistant ---------- */
+.va-sec{background:linear-gradient(180deg,#171311,#0f0c0b);padding:34px 0 40px;margin-top:34px;color:#fff}
+.va-sec .shead h2{color:#fff}
+.va-sec .shead .sub{color:#a89b92}
+.va{background:radial-gradient(120% 90% at 100% 0%,rgba(224,81,42,.20),transparent 60%),var(--bg2);
+  border:1px solid var(--line);border-radius:24px;padding:14px;
+  box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.va-head{display:flex;align-items:center;gap:10px;padding:2px 4px 12px;border-bottom:1px solid var(--line)}
+.va-orb{width:38px;height:38px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--ember),var(--ember2));box-shadow:0 6px 18px rgba(224,81,42,.4)}
+.va-head .who{flex:1;min-width:0}
+.va-head .who b{display:block;font-size:13.5px}
+.va-head .who span{font-size:11px;color:#a89b92}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--wa);display:inline-block;margin-inline-end:5px;
+  box-shadow:0 0 0 3px rgba(37,211,102,.15)}
+.sound{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.07);
+  border:1px solid var(--line);display:grid;place-items:center;color:#fff;flex:0 0 auto}
+.sound.off{color:#6d625c}
+
+.log{display:flex;flex-direction:column;gap:8px;padding:12px 2px;max-height:44vh;overflow-y:auto;
+  overscroll-behavior:contain}
+.msg{max-width:90%;padding:9px 12px;font-size:13.5px;line-height:1.6;border-radius:15px;
+  white-space:pre-line;animation:pop .18s ease-out}
+.msg.bot{align-self:flex-start;background:rgba(255,255,255,.075);border:1px solid var(--line);
+  border-start-start-radius:5px;color:#f4ece5}
+.msg.me{align-self:flex-end;background:linear-gradient(145deg,var(--ember),#c33f1d);color:#fff;
+  border-start-end-radius:5px;font-weight:600}
+.msg.sys{align-self:center;background:rgba(243,160,61,.12);border:1px dashed rgba(243,160,61,.35);
+  color:#ffd9c2;font-size:12px;text-align:center}
+.msg .mt{display:block;font-size:10px;opacity:.55;margin-top:3px}
+
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;font-size:12px;font-weight:700;color:#ffd9c2;background:rgba(255,255,255,.06);
+  border:1px solid var(--line);padding:7px 12px;border-radius:999px;white-space:nowrap}
+.chip:active{background:rgba(224,81,42,.3)}
+
+.controls{display:flex;align-items:center;gap:10px;padding-top:2px}
+.mic{position:relative;width:62px;height:62px;border-radius:50%;flex:0 0 auto;
+  background:linear-gradient(145deg,var(--ember),var(--ember2));display:grid;place-items:center;
+  box-shadow:0 10px 26px rgba(224,81,42,.45);color:#fff}
+.mic:active{transform:scale(.96)}
+.mic.listening::after{content:"";position:absolute;inset:-7px;border-radius:50%;
+  border:2px solid rgba(243,160,61,.65);animation:pulse 1.5s ease-out infinite}
+.mic:disabled{filter:grayscale(1);opacity:.5;box-shadow:none}
+.composer{flex:1;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);
+  border:1px solid var(--line);border-radius:15px;padding:5px 6px 5px 12px}
+.composer input{flex:1;min-width:0;background:none;border:0;outline:none;color:#fff;
+  font:inherit;font-size:13.5px;padding:8px 0}
+.composer input::placeholder{color:#8d817a}
+.send{width:36px;height:36px;border-radius:11px;background:var(--ember);color:#fff;
+  display:grid;place-items:center;flex:0 0 auto}
+.hint{font-size:11px;color:#8d817a;margin-top:10px;line-height:1.5;padding:0 4px}
+.hint b{color:#c9bcb2}
+
+/* ---------- info cards ---------- */
+.info{display:grid;gap:10px;margin-top:6px}
+.icard{background:#fff;border-radius:16px;padding:13px 15px;display:flex;gap:12px;align-items:flex-start;
+  box-shadow:var(--shadow);border:1px solid rgba(28,20,14,.06)}
+.icard .ic{width:36px;height:36px;border-radius:11px;background:#f6efe7;display:grid;place-items:center;
+  color:var(--ember);flex:0 0 auto;font-size:17px}
+.icard b{display:block;font-size:13.5px}
+.icard span{font-size:12px;color:var(--muted);line-height:1.5;display:block}
+
+/* ---------- order bar + sheet ---------- */
+.orderbar{position:fixed;inset-inline:0;bottom:0;z-index:50;padding:0 10px calc(10px + env(safe-area-inset-bottom));
+  transform:translateY(130%);transition:transform .25s ease}
+.orderbar.show{transform:none}
+.orderbar .in{max-width:740px;margin:0 auto;display:flex;align-items:center;gap:10px;
+  background:#1d1917;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:16px;
+  padding:9px 12px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.orderbar .cnt{width:34px;height:34px;border-radius:11px;background:var(--ember);display:grid;
+  place-items:center;font-weight:800;font-size:13px;flex:0 0 auto}
+.orderbar .t{flex:1;min-width:0}
+.orderbar .t b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orderbar .t span{display:block;font-size:11px;color:#a89b92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orderbar .go{height:36px;padding:0 14px;border-radius:11px;background:var(--wa);color:#08240f;
+  font-weight:800;font-size:13px;display:grid;place-items:center;flex:0 0 auto}
+
+.sheet{position:fixed;inset:0;z-index:70;display:none}
+.sheet.open{display:block}
+.sheet .scrim{position:absolute;inset:0;background:rgba(12,9,8,.6)}
+.sheet .panel{position:absolute;inset-inline:0;bottom:0;max-height:90vh;overflow-y:auto;
+  background:var(--cream);border-radius:22px 22px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom));
+  animation:up .26s cubic-bezier(.2,.8,.3,1)}
+.grab{width:44px;height:4px;border-radius:3px;background:#d9cec2;margin:6px auto 12px}
+.sheet h3{font-size:17px;margin-bottom:2px}
+.sheet .sub{font-size:12px;color:var(--muted);margin-bottom:12px}
+.oline{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eee5da}
+.oline .nm{flex:1;min-width:0;font-size:13.5px;font-weight:700}
+.oline .nm small{display:block;font-weight:600;font-size:11px;color:var(--muted)}
+.step{display:flex;align-items:center;gap:6px;background:#f2e9df;border-radius:10px;padding:3px}
+.step button{width:26px;height:26px;border-radius:7px;background:#fff;font-weight:800;color:var(--ember);
+  display:grid;place-items:center;font-size:15px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.step span{min-width:16px;text-align:center;font-weight:800;font-size:13px}
+.oline .lp{font-weight:800;font-size:13px;white-space:nowrap;min-width:52px;text-align:end}
+.total{display:flex;justify-content:space-between;align-items:center;padding:14px 0 6px;font-weight:800}
+.total .big{font-size:20px;color:var(--ember)}
+.fields{display:grid;gap:8px;margin:10px 0 12px}
+.fields input{width:100%;height:44px;border-radius:12px;border:1px solid #e3d8cc;background:#fff;
+  padding:0 12px;font:inherit;font-size:13.5px;outline:none}
+.fields input:focus{border-color:var(--ember);box-shadow:0 0 0 3px rgba(224,81,42,.12)}
+.sheet .acts{display:grid;gap:8px}
+.btn-wa{width:100%;height:52px;border-radius:15px;background:var(--wa);color:#08240f;font-weight:800;
+  font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 10px 24px rgba(37,211,102,.28)}
+.btn-ghost{width:100%;height:44px;border-radius:13px;background:#f0e7dc;color:#5d5148;font-weight:700;font-size:13px}
+.note{font-size:11px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.5}
+
+/* ---------- footer ---------- */
+footer{background:#100d0c;color:#b3a69d;padding:30px 0 calc(96px + env(safe-area-inset-bottom));font-size:12px}
+footer .wrap{display:grid;gap:14px}
+footer b{color:#fff;font-size:14px}
+footer a{color:#ffd9c2;text-decoration:none}
+footer .credits{font-size:10.5px;color:#6d625c;line-height:1.7}
+footer .credits a{color:#8d817a;text-decoration:underline}
+.demo{display:inline-block;font-size:10.5px;font-weight:700;color:#ffd9c2;background:rgba(243,160,61,.12);
+  border:1px solid rgba(243,160,61,.3);padding:4px 9px;border-radius:999px}
+
+/* ---------- settings dialog ---------- */
+.dlg{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px}
+.dlg.open{display:flex}
+.dlg .scrim{position:absolute;inset:0;background:rgba(12,9,8,.6)}
+.dlg .box{position:relative;background:#fff;border-radius:20px;padding:18px;width:100%;max-width:420px;
+  max-height:86vh;overflow-y:auto;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.dlg h3{font-size:16px;margin-bottom:4px}
+.dlg p.s{font-size:12px;color:var(--muted);margin-bottom:12px}
+.dlg label{font-size:12px;font-weight:700;display:block;margin:10px 0 4px}
+.dlg input{width:100%;height:42px;border-radius:11px;border:1px solid #e3d8cc;padding:0 11px;
+  font:inherit;font-size:13px;outline:none;direction:ltr;text-align:left}
+.dlg .row{display:flex;gap:8px;margin-top:14px}
+.dlg .row button{flex:1;height:44px;border-radius:12px;font-weight:800;font-size:13px}
+.dlg .ok{background:var(--ember);color:#fff}
+.dlg .no{background:#f0e7dc;color:#5d5148}
+.dlg .test{background:#f6efe7;color:var(--ember);border:1px solid rgba(224,81,42,.2)}
+.res{font-size:12px;margin-top:10px;padding:9px 11px;border-radius:10px;line-height:1.55;display:none}
+.res.err{display:block;background:#fdeceb;color:#a12b1f;border:1px solid #f7cdc8}
+.res.ok{display:block;background:#eafaf0;color:#12724a;border:1px solid #c6ecd7}
+.res.dir{direction:ltr;text-align:left;font-size:11.5px;font-family:ui-monospace,monospace}
+
+@keyframes pulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.35);opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+@media (min-width:640px){
+  .hero h1{font-size:40px}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .dish.wide{grid-column:span 3}
+  .info{grid-template-columns:1fr 1fr}
+  .sheet .panel{inset-inline:0;max-width:520px;margin:0 auto;border-radius:22px 22px 0 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="mark">ش</span>
+      <span><b>مطعم الشرقاوي</b><span>مشويات على الفحم · العريش</span></span>
+    </a>
+    <a class="cta" href="#assistant">اطلب بصوتك</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="bg" id="heroBg"></div>
+  <div class="veil"></div>
+  <div class="wrap">
+    <span class="kicker">على الفحم · طازة كل يوم</span>
+    <h1>مشويات بلدي، <em>تطلبها بصوتك</em></h1>
+    <p class="lead">اتكلم مع مساعد المطعم زي ما بتتكلم مع الويتر: يقولك المنيو والأسعار، ياخد طلبك، ويسمعه للمطبخ على واتساب.</p>
+    <div class="row">
+      <a class="btn btn-p" href="#assistant">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+        اطلب بصوتك
+      </a>
+      <a class="btn btn-g" href="#menu">شوف المنيو</a>
+    </div>
+    <div class="facts">
+      <span class="fact">توصيل 30–45 دقيقة</span>
+      <span class="fact">أقل أوردر 50 جنيه</span>
+      <span class="fact">فاتح لحد 2 الفجر</span>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="block" id="menu">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2>المنيو</h2>
+        <div class="sub">كل الأسعار بالجنيه المصري · المشويات بتتحضر بعد الأوردر</div>
+        <div class="rule"></div>
+      </div>
+    </div>
+    <div class="grid" id="featured"></div>
+    <div id="menuList"></div>
+  </div>
+</section>
+
+<section class="va-sec" id="assistant">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2>اطلب بصوتك</h2>
+        <div class="sub">مساعد صوتي جوه الموقع — يسمعك ويرد عليك</div>
+        <div class="rule"></div>
+      </div>
+    </div>
+
+    <div class="va">
+      <div class="va-head">
+        <span class="va-orb">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+        </span>
+        <div class="who">
+          <b>مساعد الشرقاوي</b>
+          <span id="vaStatus"><span class="dot"></span>جاهز يسمعك</span>
+        </div>
+        <button class="sound" id="soundBtn" type="button" title="تشغيل/إطفاء صوت المساعد" aria-label="صوت المساعد">
+          <svg id="soundOn" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>
+          <svg id="soundOff" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>
+        </button>
+      </div>
+
+      <div class="log" id="log" aria-live="polite"></div>
+
+      <div class="chips" id="chips">
+        <button class="chip" type="button">عايز اتنين شيش طاووق</button>
+        <button class="chip" type="button">بكام الكفتة؟</button>
+        <button class="chip" type="button">المنيو عندكم ايه؟</button>
+        <button class="chip" type="button">بتوصلوا فين؟</button>
+      </div>
+
+      <div class="controls">
+        <button class="mic" id="micBtn" type="button" aria-label="اتكلم">
+          <svg id="micIcon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>
+        </button>
+        <div class="composer">
+          <input id="txt" type="text" placeholder="أو اكتب طلبك هنا…" autocomplete="off" enterkeyhint="send">
+          <button class="send" id="sendBtn" type="button" aria-label="ابعت">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-3-6-7-2z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="hint">دوس على المايك واتكلم عادي بالمصري: «عايز سيخ كفتة وساندوتش شاورما». لو المايك مش متاح في متصفحك، اكتب في الخانة وهيرد عليك زي ما هو. <b>ملحوظة:</b> الصوت محتاج إنترنت وميكروفون مسموح بيه.</div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="delivery">
+  <div class="wrap">
+    <div class="shead">
+      <div>
+        <h2>التوصيل والمواعيد</h2>
+        <div class="sub">بنوصل في العريش كلها</div>
+        <div class="rule"></div>
+      </div>
+    </div>
+    <div class="info">
+      <div class="icard"><span class="ic">🛵</span><div><b>توصيل 30–45 دقيقة</b><span>أقل أوردر 50 جنيه · التوصيل 15 جنيه داخل العريش</span></div></div>
+      <div class="icard"><span class="ic">🕒</span><div><b>يومياً من 12 الظهر</b><span>لحد 2 الفجر · الجمعة من 1 الضهر</span></div></div>
+      <div class="icard"><span class="ic">📍</span><div><b>شارع 23 يوليو</b><span>قبل ميدان العريش · فيه مكان للعائلات</span></div></div>
+      <div class="icard"><span class="ic">💬</span><div><b>الطلب على واتساب</b><span>المساعد بيبعت الطلب كامل للمطعم برسالة واحدة</span></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b>مطعم الشرقاوي</b>
+      <div>مشويات على الفحم · ساندوتشات · عصائر طازة</div>
+      <div style="margin-top:6px">شارع 23 يوليو، العريش</div>
+    </div>
+    <div>
+      <span class="demo">نسخة تجريبية للعرض — الأسماء والأسعار والأرقام تجريبية</span>
+    </div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="#menu">المنيو</a>
+      <a href="#assistant">اطلب بصوتك</a>
+      <a href="#" id="settingsLink">بيانات المطعم</a>
+    </div>
+    <div class="credits">
+      صور الأكل من Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:14th_June_2014_Badar%27s_Mix_Platter.jpg" target="_blank" rel="noopener">المشكل</a>،
+      <a href="https://commons.wikimedia.org/wiki/File:Iraqi_Mixed_Grill_Platter_with_Traditional_Accompaniments.jpg" target="_blank" rel="noopener">صينية مشاوي</a>،
+      <a href="https://commons.wikimedia.org/wiki/File:Shish_Taouk.JPG" target="_blank" rel="noopener">شيش طاووق</a>،
+      <a href="https://commons.wikimedia.org/wiki/File:EgFoodKofta.jpg" target="_blank" rel="noopener">كفتة</a>،
+      <a href="https://commons.wikimedia.org/wiki/File:Hamburger_gn14.jpg" target="_blank" rel="noopener">برجر</a>،
+      <a href="https://commons.wikimedia.org/wiki/File:French_Fries.JPG" target="_blank" rel="noopener">بطاطس</a>،
+      <a href="https://commons.wikimedia.org/wiki/File:Glass_of_Mango_Juice.jpg" target="_blank" rel="noopener">عصير مانجو</a>.
+    </div>
+  </div>
+</footer>
+
+<div class="orderbar" id="orderBar">
+  <div class="in">
+    <span class="cnt" id="barCount">0</span>
+    <div class="t"><b id="barTotal">0 جنيه</b><span id="barItems">طلبك فاضي</span></div>
+    <button class="go" id="barGo" type="button">اعرض الطلب</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="scrim" data-close="sheet"></div>
+  <div class="panel">
+    <div class="grab"></div>
+    <h3>طلبك</h3>
+    <div class="sub" id="sheetSub">راجع الطلب وبعته للمطعم على واتساب</div>
+    <div id="orderLines"></div>
+    <div class="total"><span>الإجمالي</span><span class="big" id="orderTotal">0 جنيه</span></div>
+    <div class="fields">
+      <input id="fName" type="text" placeholder="اسمك (اختياري)">
+      <input id="fAddr" type="text" placeholder="العنوان أو رقم المبنى (اختياري)">
+      <input id="fNote" type="text" placeholder="ملاحظات: من غير بصل، حار، إلخ (اختياري)">
+    </div>
+    <div class="acts">
+      <a class="btn-wa" id="waBtn" href="#" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.4-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.9 4.4 3.9 1.6.6 2.3.7 3.1.6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.4-.3z"/></svg>
+        ابعت الطلب على واتساب
+      </a>
+      <button class="btn-ghost" id="clearBtn" type="button">فضّي الطلب</button>
+    </div>
+    <div class="note" id="waNote"></div>
+  </div>
+</div>
+
+<div class="dlg" id="dlg">
+  <div class="scrim" data-close="dlg"></div>
+  <div class="box">
+    <h3>بيانات المطعم</h3>
+    <p class="s">رقم الواتساب اللي الطلبات تروح عليه، ومفتاح Gemini لو حبيت المساعد يبقى أذكى (اختياري).</p>
+    <label for="sNum">رقم واتساب المطعم (بصيغة دولية بدون +)</label>
+    <input id="sNum" type="tel" inputmode="numeric" placeholder="201012345678">
+    <label for="sKey">مفتاح Gemini (اختياري)</label>
+    <input id="sKey" type="password" placeholder="AQ.… أو أي مفتاح من AI Studio">
+    <div class="row">
+      <button class="test" id="testBtn" type="button">اختبر المفتاح</button>
+      <button class="no" id="waMe" type="button">اختبر الواتساب</button>
+    </div>
+    <div class="res" id="res"></div>
+    <div class="row">
+      <button class="ok" id="saveBtn" type="button">حفظ</button>
+      <button class="no" data-close="dlg" type="button">إلغاء</button>
+    </div>
+    <p class="s" style="margin-top:12px">المفتاح بيتحفظ على جهازك بس (localStorage) ومش بيتبعت لأي حاجة غير جوجل.</p>
+  </div>
+</div>
+<script>
+/* =========================================================
+   مطعم الشرقاوي — بيانات المنيو + محرك المحادثة (بدون مكتبات)
+   ========================================================= */
+(function(){
+"use strict";
+var MT = window.MT = {};
+var IMG = {
+  hero:"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/14th_June_2014_Badar%27s_Mix_Platter.jpg/960px-14th_June_2014_Badar%27s_Mix_Platter.jpg",
+  mix:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Iraqi_Mixed_Grill_Platter_with_Traditional_Accompaniments.jpg/960px-Iraqi_Mixed_Grill_Platter_with_Traditional_Accompaniments.jpg",
+  shish:"https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Shish_Taouk.JPG/960px-Shish_Taouk.JPG",
+  kofta:"https://upload.wikimedia.org/wikipedia/commons/7/7e/EgFoodKofta.jpg",
+  burger:"https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Hamburger_gn14.jpg/960px-Hamburger_gn14.jpg",
+  fries:"https://upload.wikimedia.org/wikipedia/commons/8/83/French_Fries.JPG",
+  mango:"https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Glass_of_Mango_Juice.jpg/960px-Glass_of_Mango_Juice.jpg"
+};
+MT.IMG = IMG;
+
+MT.CATS = [
+  {id:"grills", name:"المشويات", note:"على الفحم"},
+  {id:"sands",  name:"الساندوتشات", note:"عيش بلدي طازة"},
+  {id:"sides",  name:"المقبلات والإضافات", note:""},
+  {id:"drinks", name:"المشروبات", note:""}
+];
+
+MT.MENU = [
+ {id:"mishakel", cat:"grills", name:"مشكل مشاوي", desc:"شيش + كفتة + كباب مع عيش وسلطة وطحينة", price:320, unit:"لشخصين", img:IMG.mix, wide:true, tag:"الأكثر طلباً",
+  al:["مشكل مشاوي","مشاوي مشكلة","مشكل لحوم","مشكل"]},
+ {id:"shish", cat:"grills", name:"شيش طاووق", desc:"سيخ فراخ متبل ومشوي على الفحم", price:75, img:IMG.shish, al:["شيش طاووق","شيش طاووق سيخ","سيخ شيش","طاووق","شيش"]},
+ {id:"kofta", cat:"grills", name:"كفتة مشوية", desc:"سيخ كفتة بلدي مع بقدونس وبصل", price:80, img:IMG.kofta, al:["كفتة مشوية","سيخ كفتة","كفته","كفتة"]},
+ {id:"kebab", cat:"grills", name:"كباب", desc:"سيخ كباب لحم مشوي", price:95, al:["كباب","سيخ كباب"]},
+ {id:"reesh", cat:"grills", name:"ريش ضاني", desc:"ريش مشوية على الفحم", price:180, al:["ريش ضاني","ريش"]},
+ {id:"half", cat:"grills", name:"نص فرخة مشوية", desc:"نص فرخة متبلة ومشوية", price:160, al:["نص فرخة","نص فرخه","فرخة مشوية","فرخه مشوية","فرخة"]},
+ {id:"quarter", cat:"grills", name:"ربع فرخة مشوية", desc:"ربع فرخة مع عيش", price:90, al:["ربع فرخة","ربع فرخه"]},
+
+ {id:"shawchick", cat:"sands", name:"ساندوتش شاورما فراخ", desc:"شاورما فراخ مع ثومية ومخلل", price:55, al:["شاورما فراخ","شاورما فرخة","ساندوتش شاورما","شاورما"]},
+ {id:"shawmeat", cat:"sands", name:"ساندوتش شاورما لحمة", desc:"شاورما لحمة مع طحينة", price:70, al:["شاورما لحمة","شاورما لحم","شاورما لحمة"]},
+ {id:"burger", cat:"sands", name:"برجر لحم", desc:"برجر مشوي مع جبنة وصوص", price:65, img:IMG.burger, al:["برجر لحم","ساندوتش برجر","برجر","برغر"]},
+ {id:"sausage", cat:"sands", name:"ساندوتش سجق", desc:"سجق بلدي حار", price:50, al:["ساندوتش سجق","سجق"]},
+ {id:"falafel", cat:"sands", name:"ساندوتش فلافل", desc:"فلافل مع طحينة وسلطة", price:25, al:["ساندوتش فلافل","فلافل","طعمية","طعميه"]},
+
+ {id:"fries", cat:"sides", name:"بطاطس مقلية", desc:"طبق بطاطس مقرمشة", price:35, img:IMG.fries, al:["بطاطس مقلية","بطاطس","بطاطا","فرايز"]},
+ {id:"salad", cat:"sides", name:"سلطة خضرا", desc:"طماطم وخيار وبقدونس", price:25, al:["سلطة خضرا","سلطة","سلطه"]},
+ {id:"tahina", cat:"sides", name:"طحينة", desc:"طحينة بالليمون", price:15, al:["طحينة","طحينه"]},
+ {id:"bread", cat:"sides", name:"عيش بلدي", desc:"رغيف عيش بلدي", price:5, al:["عيش بلدي","عيش","خبز"]},
+ {id:"pickles", cat:"sides", name:"مخلل", desc:"مخلل مشكل", price:10, al:["مخلل","مخللات","طرشي"]},
+
+ {id:"mango", cat:"drinks", name:"عصير مانجو", desc:"مانجو طازة باللبن", price:40, img:IMG.mango, wide:true, al:["عصير مانجو","مانجو","مانجا","مانجه"]},
+ {id:"lemon", cat:"drinks", name:"ليمون بالنعناع", desc:"طازة ومثلج", price:30, al:["ليمون بالنعناع","ليمون","نعناع"]},
+ {id:"cola", cat:"drinks", name:"كوكاكولا", desc:"علبة 330 مل", price:20, al:["كوكاكولا","كولا","كوكا","بيبسي"]},
+ {id:"water", cat:"drinks", name:"مياه معدنية", desc:"زجاجة 600 مل", price:10, al:["مياه معدنية","مياه","ميه","مية"]},
+ {id:"tea", cat:"drinks", name:"شاي", desc:"كوباية شاي", price:15, al:["شاي","شاى"]}
+];
+
+/* ---------- normalization ---------- */
+function norm(s){
+  s = (s==null?"":String(s));
+  s = s.replace(/[\u064B-\u0652\u0670\u0640]/g,"");
+  s = s.replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/ة/g,"ه");
+  s = s.replace(/[٠-٩]/g,function(d){ return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); });
+  s = s.replace(/[^\u0621-\u064Aa-zA-Z0-9 ]+/g," ");
+  return s.replace(/\s+/g," ").trim().toLowerCase();
+}
+MT.norm = norm;
+MT.MENU.forEach(function(it){ it._al = it.al.map(norm).filter(Boolean); it._n = norm(it.name); });
+MT.byId = {};
+MT.MENU.forEach(function(it){ MT.byId[it.id] = it; });
+
+var NUMW = {"واحد":1,"واحده":1,"اتنين":2,"اتنين":2,"اثنين":2,"تنين":2,"تلاته":3,"ثلاثه":3,"تلات":3,
+  "اربعه":4,"اربع":4,"خمسه":5,"خمس":5,"سته":6,"ست":6,"سبعه":7,"سبع":7,"تمانيه":8,"ثمانيه":8,
+  "تسعه":9,"تسع":9,"عشره":10,"عشر":10};
+
+/* split into segments on و / commas / + so each segment is one item */
+function segments(t){
+  return t.replace(/\s+/g," ").split(/\s+و\s*|،|,|\+/).map(function(x){return x.trim();}).filter(Boolean);
+}
+
+function qtyIn(seg){
+  var m = seg.match(/\b(\d+(?:[.,]\d+)?)\b/);
+  if(m) return parseFloat(m[1].replace(",","."));
+  var words = seg.split(" ");
+  for(var i=0;i<words.length;i++){ if(NUMW[words[i]]!=null) return NUMW[words[i]]; }
+  return 0;
+}
+
+/* find menu items mentioned in a free-text order */
+MT.extract = function(raw){
+  var t = norm(raw);
+  if(!t) return [];
+  var out = [], used = {};
+  segments(t).forEach(function(seg){
+    var best = null, bestLen = 0;
+    MT.MENU.forEach(function(it){
+      it._al.forEach(function(a){
+        if(!a) return;
+        var re = new RegExp("(^|\\s)(?:وال|بال|كال|فال|لل|ال)?" + a.replace(/[.*+?^${}()|[\]\\]/g,"\\$&") + "(?=\\s|$)");
+        if(re.test(seg) && a.length > bestLen){ best = it; bestLen = a.length; }
+      });
+    });
+    if(best && !used[best.id]){
+      used[best.id] = true;
+      var q = qtyIn(seg);
+      out.push({id:best.id, qty: q>0 ? q : 1});
+    }
+  });
+  return out;
+};
+
+/* ---------- order helpers ---------- */
+MT.total = function(order){ return (order||[]).reduce(function(s,o){ var it=MT.byId[o.id]; return s + (it? it.price*o.qty : 0); },0); };
+MT.count = function(order){ return (order||[]).reduce(function(s,o){ return s+o.qty; },0); };
+MT.lines = function(order){ return (order||[]).map(function(o){ var it=MT.byId[o.id]; return {it:it, qty:o.qty, line:it.price*o.qty}; }); };
+MT.money = function(n){ return (Math.round(n*100)/100) + " جنيه"; };
+MT.addTo = function(order, id, qty){
+  order = (order||[]).slice();
+  for(var i=0;i<order.length;i++){ if(order[i].id===id){ order[i]={id:id, qty:order[i].qty+qty}; return order; } }
+  order.push({id:id, qty:qty}); return order;
+};
+MT.removeFrom = function(order, id, qty){
+  order = (order||[]).slice();
+  for(var i=0;i<order.length;i++){
+    if(order[i].id===id){
+      var q = order[i].qty - (qty||order[i].qty);
+      if(q>0) order[i]={id:id,qty:q}; else order.splice(i,1);
+      return order;
+    }
+  }
+  return order;
+};
+
+function listText(order){
+  return MT.lines(order).map(function(l){ return l.qty + " × " + l.it.name; }).join("، ");
+}
+
+/* ---------- the conversation engine ---------- */
+MT.answer = function(raw, order){
+  order = (order||[]).slice();
+  var t = norm(raw);
+  var items = MT.extract(raw);
+  var out = {reply:"", order:order, openSheet:false, needAI:false};
+
+  if(!t){ out.reply = "معلش مسمعتش. جرّب تاني أو اكتب طلبك."; return out; }
+
+  var has = function(re){ return re.test(t); };
+
+  /* clear order */
+  if(has(/الغاء الطلب|امسح الطلب|فضي الطلب|فضى الطلب|الغيه|بلاش الطلب|الطلب كله/) ){
+    out.order = [];
+    out.reply = "فضّيت الطلب. تحب نبدأ من الأول؟";
+    return out;
+  }
+  /* greeting */
+  if(has(/^(اهلا|أهلا|هاي|هلا|السلام عليكم|سلام|صباح الخير|مساء الخير|ازيك|اخبارك)/) && !items.length){
+    out.reply = "أهلاً بيك في الشرقاوي. عايز تاكل إيه النهاردة؟ عندنا مشويات وساندوتشات وعصائر — تقدر تقولي «عايز سيخ كفتة» أو تسألني «بكام الشيش؟»";
+    return out;
+  }
+  /* thanks */
+  if(has(/(شكرا|متشكر|تسلم|ميرسي)/) && !items.length){
+    out.reply = "العفو، تحت أمرك. لو عايز تزود حاجة قولي.";
+    return out;
+  }
+  /* remove item — only for things actually in the order */
+  var inOrder = items.filter(function(x){ return out.order.some(function(o){ return o.id===x.id; }); });
+  if(inOrder.length && has(/(شيل|بلاش|مش عايز|الغي|امسح|من غير الطلب)/) && !has(/الطلب كله/)){
+    inOrder.forEach(function(x){ out.order = MT.removeFrom(out.order, x.id, x.qty); });
+    out.reply = out.order.length
+      ? "شيلتها. طلبك بقى: " + listText(out.order) + " — " + MT.money(MT.total(out.order)) + ". تحب تعدّل حاجة تانية؟"
+      : "شيلتها. الطلب بقى فاضي، عايز تطلب إيه؟";
+    return out;
+  }
+  /* asked to remove something that is not in the order */
+  if(items.length && has(/(شيل|بلاش|مش عايز|الغي|امسح)/) && !inOrder.length){
+    out.reply = MT.byId[items[0].id].name + " مش في الطلب أصلاً. طلبك دلوقتي: " +
+      (out.order.length ? listText(out.order) + " — " + MT.money(MT.total(out.order)) : "فاضي") + ".";
+    return out;
+  }
+  /* price question */
+  if(has(/(بكام|بكم|سعر|السعر|بقد ايه|بكامه|ثمن)/)){
+    if(items.length){
+      var it = MT.byId[items[0].id];
+      out.reply = it.name + " " + MT.money(it.price) + (it.unit ? " (" + it.unit + ")" : "") + ". تحبه في الطلب؟";
+    }else{
+      out.reply = "قولي عايز تعرف سعر إيه: الشيش طاووق، الكفتة، المشكل، الشاورما، البرجر…";
+    }
+    return out;
+  }
+  /* add items */
+  if(items.length){
+    items.forEach(function(x){ out.order = MT.addTo(out.order, x.id, x.qty); });
+    var added = items.map(function(x){ var i=MT.byId[x.id]; return x.qty + " × " + i.name + " (" + MT.money(i.price*x.qty) + ")"; }).join("، ");
+    out.reply = "زودت: " + added + ".\nإجمالي طلبك " + MT.money(MT.total(out.order)) + ". تحب تزود حاجة تانية ولا أجهّز الطلب؟";
+    return out;
+  }
+  /* menu */
+  if(has(/(منيو|عندكم ايه|عندكو ايه|فيه ايه|في ايه|الاكل|قايمه|قائمة|بتعملوا ايه|بتعملو ايه)/)){
+    out.reply = "عندنا ٤ حاجات: مشويات (شيش طاووق 75، كفتة 80، كباب 95، مشكل لشخصين 320)، ساندوتشات (شاورما 55، برجر 65، فلافل 25)، مقبلات (بطاطس 35، سلطة 25)، ومشروبات (مانجو 40، ليمون 30).\nتحب أبدأ بطلب؟";
+    return out;
+  }
+  /* delivery / place */
+  if(has(/(توصيل|بتوصلوا|بتوصلو|دليفري|دليفرى|بتوصلو فين|العنوان|المطعم فين|فين المطعم|مكان|اجي|اقعد)/)){
+    out.reply = "بنوصل في العريش كلها في 30 لـ45 دقيقة، التوصيل 15 جنيه وأقل أوردر 50 جنيه. المطعم في شارع 23 يوليو قدام ميدان العريش.";
+    return out;
+  }
+  /* hours */
+  if(has(/(فاتح|بتفتحوا|بتفتحو|مفتوح|امتي|امتى|مواعيد|بتقفلوا|تقفلوا)/)){
+    out.reply = "فاتحين كل يوم من 12 الضهر لحد 2 الفجر، والجمعة من 1 الضهر.";
+    return out;
+  }
+  /* review order */
+  if(has(/(الطلب|طلبي|طلباتي|راجع|عايز ايه|فيه ايه معايا)/)){
+    if(!out.order.length){ out.reply = "لسه مفيش حاجة في الطلب. عايز نبدأ بإيه؟"; return out; }
+    out.reply = "طلبك دلوقتي: " + listText(out.order) + ".\nالإجمالي " + MT.money(MT.total(out.order)) + ". تحب تبعت الطلب للمطعم؟";
+    out.openSheet = true;
+    return out;
+  }
+  /* confirm */
+  if(has(/(تمام|خلاص|اكد|أكد|اكده|يبقي كده|كده كويس|اطلب|ابعت|ابعته|جهز|خلصت)/)){
+    if(!out.order.length){ out.reply = "لسه مفيش حاجة في الطلب. قولي عايز إيه وأنا أظبطه."; return out; }
+    out.reply = "تمام. طلبك: " + listText(out.order) + " — الإجمالي " + MT.money(MT.total(out.order)) + " + 15 جنيه توصيل.\nدوس على «ابعت الطلب على واتساب» وهيوصل للمطعم على طول.";
+    out.openSheet = true;
+    return out;
+  }
+  /* nothing understood */
+  out.needAI = true;
+  out.reply = "معلش مفهمتش قصدك. تقدر تقولي «عايز سيخ كفتة» أو «بكام الشيش طاووق؟» أو «المنيو عندكم إيه؟»";
+  return out;
+};
+
+MT.whatsappText = function(order, f){
+  f = f || {};
+  var lines = ["طلب جديد من موقع مطعم الشرقاوي", "----------------------"];
+  MT.lines(order).forEach(function(l){
+    lines.push(l.qty + " × " + l.it.name + " = " + MT.money(l.line));
+  });
+  lines.push("----------------------");
+  lines.push("الإجمالي: " + MT.money(MT.total(order)));
+  lines.push("التوصيل: 15 جنيه");
+  if(f.name) lines.push("الاسم: " + f.name);
+  if(f.addr) lines.push("العنوان: " + f.addr);
+  if(f.note) lines.push("ملاحظات: " + f.note);
+  return lines.join("\n");
+};
+})();
+</script>
+<script>
+/* =========================================================
+   واجهة الموقع + المساعد الصوتي
+   ========================================================= */
+(function(){
+"use strict";
+var MT = window.MT;
+var $ = function(id){ return document.getElementById(id); };
+var K_ORDER="mt_order", K_KEY="mt_key", K_NUM="mt_num", K_F="mt_fields", K_SND="mt_snd";
+
+var state = { order: load(K_ORDER, []), key: load(K_KEY,""), num: load(K_NUM,""),
+  snd: load(K_SND, true), listening:false, busy:false };
+
+function load(k, d){ try{ var v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } }
+function save(){ try{
+  localStorage.setItem(K_ORDER, JSON.stringify(state.order));
+  localStorage.setItem(K_KEY, JSON.stringify(state.key));
+  localStorage.setItem(K_NUM, JSON.stringify(state.num));
+  localStorage.setItem(K_SND, JSON.stringify(state.snd));
+}catch(e){} }
+
+/* ---------------- menu rendering ---------------- */
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+function renderMenu(){
+  $("heroBg").style.backgroundImage = "url('" + MT.IMG.hero + "')";
+  var feat = MT.MENU.filter(function(it){ return it.img; });
+  $("featured").innerHTML = feat.map(function(it){
+    return '<article class="dish' + (it.wide?" wide":"") + '">' +
+      '<div class="ph"><img src="' + it.img + '" alt="' + esc(it.name) + '" loading="lazy" onerror="this.style.display=\'none\'">' +
+      (it.tag ? '<span class="tag">' + esc(it.tag) + '</span>' : '') + '</div>' +
+      '<div class="body"><h3>' + esc(it.name) + '</h3><div class="d">' + esc(it.desc) + '</div>' +
+      '<div class="foot"><span class="price">' + it.price + ' <small>جنيه</small></span>' +
+      '<button class="add" type="button" data-add="' + it.id + '" aria-label="زود ' + esc(it.name) + '">+</button></div></div></article>';
+  }).join("");
+
+  $("menuList").innerHTML = MT.CATS.map(function(c){
+    var items = MT.MENU.filter(function(it){ return it.cat===c.id; });
+    if(!items.length) return "";
+    return '<div class="cat"><h3>' + esc(c.name) + ' <span class="n">' + items.length + ' أصناف</span></h3>' +
+      '<div class="items">' + items.map(function(it){
+        return '<div class="item"><div class="txt"><div class="nm">' + esc(it.name) + '</div>' +
+          '<div class="ds">' + esc(it.desc) + '</div></div>' +
+          '<div class="pr">' + it.price + ' <small>ج</small></div>' +
+          '<button class="add" type="button" data-add="' + it.id + '" aria-label="زود ' + esc(it.name) + '">+</button></div>';
+      }).join("") + '</div></div>';
+  }).join("");
+}
+
+/* ---------------- order rendering ---------------- */
+function renderOrder(){
+  var n = MT.count(state.order), tot = MT.total(state.order);
+  $("barCount").textContent = n;
+  $("barTotal").textContent = MT.money(tot);
+  $("barItems").textContent = n ? MT.lines(state.order).map(function(l){ return l.qty+"× "+l.it.name; }).join("، ") : "طلبك فاضي";
+  $("orderBar").classList.toggle("show", n>0);
+
+  var box = $("orderLines");
+  if(!state.order.length){
+    box.innerHTML = '<p class="muted" style="padding:18px 0;font-size:13px">لسه مفيش حاجة في الطلب. دوس «+» جنب أي صنف، أو اطلب بصوتك.</p>';
+  }else{
+    box.innerHTML = MT.lines(state.order).map(function(l){
+      return '<div class="oline"><div class="nm">' + esc(l.it.name) + '<small>' + l.it.price + ' جنيه</small></div>' +
+        '<div class="step"><button type="button" data-dec="' + l.it.id + '" aria-label="قلل">−</button>' +
+        '<span>' + l.qty + '</span>' +
+        '<button type="button" data-inc="' + l.it.id + '" aria-label="زود">+</button></div>' +
+        '<div class="lp">' + l.line + ' جنيه</div></div>';
+    }).join("");
+  }
+  $("orderTotal").textContent = MT.money(tot);
+  var wa = $("waBtn");
+  if(n){
+    wa.removeAttribute("aria-disabled");
+    wa.style.opacity = 1; wa.style.pointerEvents = "auto";
+  }else{
+    wa.style.opacity = .5; wa.style.pointerEvents = "none";
+  }
+  wa.href = waLink();
+  var num = (state.num||"").replace(/\D/g,"");
+  $("waNote").textContent = num
+    ? "الطلب هيروح على واتساب المطعم: +" + num
+    : "مفيش رقم مطعم متسجل، فواتساب هيسألك تختار المحادثة. تحط الرقم من «بيانات المطعم» تحت.";
+}
+
+function waLink(){
+  var txt = MT.whatsappText(state.order, fields());
+  var num = (state.num||"").replace(/\D/g,"");
+  return "https://wa.me/" + num + "?text=" + encodeURIComponent(txt);
+}
+function fields(){
+  return { name:$("fName").value.trim(), addr:$("fAddr").value.trim(), note:$("fNote").value.trim() };
+}
+
+/* ---------------- chat ---------------- */
+function addMsg(who, text){
+  var d = document.createElement("div");
+  d.className = "msg " + who;
+  d.textContent = text;
+  $("log").appendChild(d);
+  $("log").scrollTop = $("log").scrollHeight;
+}
+function setStatus(t){ $("vaStatus").innerHTML = '<span class="dot"></span>' + esc(t); }
+
+function speak(text){
+  if(!state.snd || !window.speechSynthesis) return;
+  var clean = String(text).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,"").replace(/\n+/g,". ");
+  try{
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(clean);
+    u.lang = "ar-EG"; u.rate = 1; u.pitch = 1;
+    var v = pickVoice(); if(v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function pickVoice(){
+  var vs = window.speechSynthesis.getVoices() || [];
+  var ar = vs.filter(function(v){ return /^ar/i.test(v.lang); });
+  var eg = ar.filter(function(v){ return /ar[-_]EG/i.test(v.lang); });
+  return eg[0] || ar[0] || null;
+}
+if(window.speechSynthesis) window.speechSynthesis.onvoiceschanged = function(){ pickVoice(); };
+
+function say(text){ addMsg("bot", text); speak(text); }
+
+function handleUser(text){
+  text = (text||"").trim();
+  if(!text) return;
+  addMsg("me", text);
+  var res = MT.answer(text, state.order);
+  state.order = res.order; save(); renderOrder();
+  say(res.reply);
+  if(res.openSheet) setTimeout(openSheet, 400);
+  if(res.needAI && state.key) aiFallback(text);
+}
+
+/* ---------------- optional Gemini ---------------- */
+var MODELS = ["gemini-2.5-flash","gemini-2.0-flash","gemini-flash-latest"];
+function menuBrief(){
+  return MT.MENU.map(function(it){ return it.name + " " + it.price + "ج"; }).join("، ");
+}
+function aiBody(text){
+  var order = MT.lines(state.order).map(function(l){ return l.qty+"× "+l.it.name; }).join("، ") || "فاضي";
+  var p = "أنت مساعد مطعم الشرقاوي للمشويات في العريش، بترد بالمصري وباختصار (سطرين كتير). " +
+    "منيو المطعم: " + menuBrief() + ". التوصيل 30-45 دقيقة، 15 جنيه، أقل أوردر 50، فاتح من 12 الضهر لـ2 الفجر. " +
+    "طلب الزبون الحالي: " + order + ". " +
+    "رد على رسالة الزبون دي بجملة أو اتنين، ولو عايز يطلب حاجة قوله يقولها بصيغة «عايز …». متخترعش أسعار مش في المنيو. " +
+    "رسالة الزبون: " + text;
+  return {contents:[{role:"user",parts:[{text:p}]}], generationConfig:{temperature:0.7,maxOutputTokens:200}};
+}
+function aiCall(key, text){
+  var i = 0;
+  function next(){
+    if(i >= MODELS.length) return Promise.reject({status:404, msg:"مفيش موديل متاح للمفتاح ده"});
+    var m = MODELS[i++];
+    return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":generateContent",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","x-goog-api-key":key},
+      body:JSON.stringify(aiBody(text))
+    }).then(function(r){
+      if(r.ok) return r.json();
+      if(r.status===404) return next();
+      return r.text().then(function(t){
+        var msg = t; try{ var j=JSON.parse(t); msg = (j.error&&j.error.message)||t; }catch(e){}
+        throw {status:r.status, msg:msg};
+      });
+    }).then(function(j){
+      if(!j) return null;
+      var c = j.candidates && j.candidates[0];
+      var parts = c && c.content && c.content.parts || [];
+      var out = parts.map(function(p){ return p.text||""; }).join(" ").trim();
+      if(!out) throw {status:200, msg:"رد فاضي من الموديل"};
+      return out;
+    });
+  }
+  return next();
+}
+function aiFallback(text){
+  if(state.busy) return;
+  state.busy = true;
+  setStatus("بيفكر…");
+  aiCall(state.key, text).then(function(txt){
+    if(txt) say(txt);
+  }).catch(function(e){
+    addMsg("sys","جوجل مردّتش: " + (e.status||"") + " — " + (e.msg||"خطأ غير معروف"));
+  }).then(function(){ state.busy=false; setStatus("جاهز يسمعك"); });
+}
+
+/* ---------------- speech recognition ---------------- */
+var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+var rec = null;
+var ERR = {
+  "not-allowed":"المايك مرفوض. من إعدادات المتصفح اسمح للموقع بالميكروفون وبعدين دوس تاني.",
+  "service-not-allowed":"المتصفح مانع خدمة الصوت. جرّب تفتح اللينك في كروم.",
+  "no-speech":"مسمعتش حاجة. دوس على المايك واتكلم أقرب شوية.",
+  "audio-capture":"مفيش مايك متاح على الجهاز ده.",
+  "network":"خدمة الصوت محتاجة إنترنت. اكتب طلبك في الخانة وأنا هرد عليك.",
+  "aborted":""
+};
+function startListen(){
+  if(!SR){
+    addMsg("sys","المتصفح ده مش بيدعم المايك. اكتب طلبك في الخانة وهرد عليك زي ما هو.");
+    return;
+  }
+  if(state.listening && rec){ try{ rec.stop(); }catch(e){} return; }
+  if(window.speechSynthesis) window.speechSynthesis.cancel();
+  rec = new SR();
+  rec.lang = "ar-EG"; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+  rec.onstart = function(){ state.listening = true; $("micBtn").classList.add("listening"); setStatus("سامعك… اتكلم"); };
+  rec.onresult = function(e){
+    var interim = "", fin = "";
+    for(var i=e.resultIndex;i<e.results.length;i++){
+      var r = e.results[i];
+      if(r.isFinal) fin += r[0].transcript; else interim += r[0].transcript;
+    }
+    if(interim) $("txt").value = interim;
+    if(fin){ $("txt").value = ""; handleUser(fin.trim()); }
+  };
+  rec.onerror = function(e){
+    var m = ERR[e.error];
+    if(m) addMsg("sys", m);
+    else if(e.error) addMsg("sys","مشكلة في الصوت: " + e.error);
+  };
+  rec.onend = function(){
+    state.listening = false; $("micBtn").classList.remove("listening"); setStatus("جاهز يسمعك");
+  };
+  try{ rec.start(); }catch(e){ state.listening=false; $("micBtn").classList.remove("listening"); }
+}
+
+/* ---------------- sheet / dialog ---------------- */
+function openSheet(){ $("sheet").classList.add("open"); document.body.style.overflow="hidden"; }
+function closeSheet(){ $("sheet").classList.remove("open"); document.body.style.overflow=""; }
+function openDlg(){
+  $("sNum").value = state.num || "";
+  $("sKey").value = state.key || "";
+  $("dlg").classList.add("open");
+}
+function closeDlg(){ $("dlg").classList.remove("open"); }
+function showRes(kind, text){
+  var r = $("res"); r.className = "res " + kind; r.textContent = text;
+}
+
+/* ---------------- wiring ---------------- */
+document.addEventListener("click", function(e){
+  var el = e.target.closest("[data-add],[data-inc],[data-dec],[data-close]");
+  if(!el) return;
+  if(el.dataset.add){
+    state.order = MT.addTo(state.order, el.dataset.add, 1); save(); renderOrder();
+    var it = MT.byId[el.dataset.add];
+    addMsg("sys","زودت " + it.name + " — الإجمالي " + MT.money(MT.total(state.order)));
+  }
+  if(el.dataset.inc){ state.order = MT.addTo(state.order, el.dataset.inc, 1); save(); renderOrder(); }
+  if(el.dataset.dec){ state.order = MT.removeFrom(state.order, el.dataset.dec, 1); save(); renderOrder(); }
+  if(el.dataset.close === "sheet") closeSheet();
+  if(el.dataset.close === "dlg") closeDlg();
+});
+
+$("micBtn").addEventListener("click", startListen);
+$("sendBtn").addEventListener("click", function(){
+  var v = $("txt").value.trim(); if(!v) return; $("txt").value=""; handleUser(v);
+});
+$("txt").addEventListener("keydown", function(e){
+  if(e.key === "Enter"){ e.preventDefault(); var v=$("txt").value.trim(); if(!v) return; $("txt").value=""; handleUser(v); }
+});
+document.querySelectorAll(".chip").forEach(function(b){
+  b.addEventListener("click", function(){ handleUser(b.textContent); });
+});
+$("barGo").addEventListener("click", openSheet);
+$("clearBtn").addEventListener("click", function(){
+  state.order = []; save(); renderOrder(); closeSheet();
+  say("فضّيت الطلب. تحب نبدأ من جديد؟");
+});
+$("soundBtn").addEventListener("click", function(){
+  state.snd = !state.snd; save();
+  $("soundOn").style.display = state.snd ? "" : "none";
+  $("soundOff").style.display = state.snd ? "none" : "";
+  $("soundBtn").classList.toggle("off", !state.snd);
+  if(!state.snd && window.speechSynthesis) window.speechSynthesis.cancel();
+  else speak("الصوت شغال");
+});
+$("settingsLink").addEventListener("click", function(e){ e.preventDefault(); openDlg(); });
+$("saveBtn").addEventListener("click", function(){
+  state.num = ($("sNum").value||"").replace(/\D/g,"");
+  state.key = ($("sKey").value||"").trim();
+  save(); renderOrder(); closeDlg();
+  addMsg("sys","تم الحفظ.");
+});
+$("waMe").addEventListener("click", function(){
+  state.num = ($("sNum").value||"").replace(/\D/g,""); save(); renderOrder();
+  window.open(waLink(), "_blank", "noopener");
+});
+$("testBtn").addEventListener("click", function(){
+  var key = ($("sKey").value||"").trim();
+  if(!key){ showRes("err","مفيش مفتاح. الصق المفتاح الأول."); return; }
+  showRes("ok","بجرّب المفتاح…");
+  aiCall(key, "قول كلمة: تمام").then(function(t){
+    showRes("ok","المفتاح شغال. جوجل رد: " + (t||"").slice(0,80));
+  }).catch(function(e){
+    var msg = "فشل (HTTP " + (e.status||"?") + "). " + (e.msg||"");
+    if(e.status===400) msg += " — غالباً المفتاح ناقص أو فيه مسافة زيادة.";
+    if(e.status===401||e.status===403) msg += " — المفتاح مرفوض أو مش مفعّل عليه Gemini API من AI Studio.";
+    if(e.status===429) msg += " — تجاوزت الحد المجاني، استنى شوية.";
+    showRes("err", msg);
+  });
+});
+["fName","fAddr","fNote"].forEach(function(id){
+  var el = $(id);
+  el.value = (load(K_F, {}) || {})[id] || "";
+  el.addEventListener("input", function(){
+    var f = {}; f["fName"]=$("fName").value; f["fAddr"]=$("fAddr").value; f["fNote"]=$("fNote").value;
+    try{ localStorage.setItem(K_F, JSON.stringify(f)); }catch(e){}
+    $("waBtn").href = waLink();
+  });
+});
+
+/* ---------------- boot ---------------- */
+renderMenu();
+renderOrder();
+if(!state.snd){ $("soundOn").style.display="none"; $("soundOff").style.display=""; $("soundBtn").classList.add("off"); }
+if(!SR){ $("micBtn").disabled = true; setStatus("المتصفح مش بيدعم المايك — اكتب طلبك"); }
+addMsg("bot","أهلاً بيك في الشرقاوي 👋 أنا مساعد المطعم.\nقولي عايز إيه وأنا أطلبه لك — مثلاً «عايز اتنين شيش طاووق وكفتة» أو «بكام المشكل؟». دوس على المايك واتكلم، أو اكتب في الخانة.");
+})();
+</script>
+</body>
+</html>
